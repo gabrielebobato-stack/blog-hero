@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Heróis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Botão de Modo Escuro fixo no topo -->
+    <div class="theme-toggle-container">
+        <button id="theme-toggle" class="btn-theme">Alternar para Modo Escuro</button>
+    </div>
+
+    <main class="blog-container">
+        <article class="post">
+            <!-- Nome do Herói -->
+            <h1 class="hero-name">Batman</h1>
+            
+            <!-- Imagem do Herói -->
+            <div class="hero-image-container">
+                <img src="https://unsplash.com" alt="Batman" class="hero-image">
+            </div>
+
+            <!-- Descrição e Link de Referência -->
+            <p class="hero-description">
+                O Cavaleiro das Trevas de Gotham City. Um dos heróis mais icônicos da cultura pop, focado em justiça e estratégia.
+            </p>
+            <p class="reference-line">
+                Saiba mais na <a href="https://dc.com" target="_blank" class="hero-link">Página Oficial da DC Comics</a>.
+            </p>
+
+            <!-- Botão de Curtir -->
+            <div class="actions">
+                <button id="like-btn" class="btn-like">🤍 Curtir</button>
+            </div>
+        </article>
+    </main>
+
+    <!-- Lógica JavaScript para interatividade dos botões -->
+    <script>
+        // Lógica do Botão de Curtir (Toggle)
+        const likeBtn = document.getElementById('like-btn');
+        let isLiked = false;
+
+        likeBtn.addEventListener('click', () => {
+            isLiked = !isLiked;
+            if (isLiked) {
+                likeBtn.classList.add('liked');
+                likeBtn.innerText = '❤️ Curtido';
+            } else {
+                likeBtn.classList.remove('liked');
+                likeBtn.innerText = '🤍 Curtir';
+            }
+        });
+
+        // Lógica do Modo Escuro (Toggle)
+        const themeToggle = document.getElementById('theme-toggle');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerText = 'Alternar para Modo Claro';
+            } else {
+                themeToggle.innerText = 'Alternar para Modo Escuro';
+            }
+        });
+    </script>
+</body>
+</html>
