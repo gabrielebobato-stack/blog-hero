@@ -3,55 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog do Homem-Aranha</title>
+    <title>Arachne Blog | O Universo do Homem-Aranha</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <h1>Universo Aranha</h1>
-        <button id="theme-toggle" class="btn">Modo Escuro</button>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-spider"></i>
+                <span>ArachneBlog</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#home">Início</a>
+                <a href="#story">História</a>
+                <a href="#gallery">Galeria</a>
+            </nav>
+            <button id="theme-toggle" class="theme-btn" aria-label="Alternar modo escuro">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
     </header>
 
-    <main>
-        <article class="post">
-            <h2>A Trajetória de Peter Parker</h2>
-            <p>Criado por Stan Lee e Steve Ditko, o Homem-Aranha apareceu pela primeira vez em <em>Amazing Fantasy #15</em> em 1962. A genialidade do personagem reside em sua humanidade: antes de ser um herói mascarado com superpoderes, Peter Parker é um jovem comum lidando com contas a pagar, problemas amorosos e a culpa pela morte do Tio Ben.</p>
-            
-            <p>A famosa frase <strong>"Com grandes poderes vêm grandes responsabilidades"</strong> moldou não apenas a jornada de Peter, mas tornou-se um dos maiores lemas da Cultura Pop mundial.</p>
+    <main class="main-content">
+        <section id="home" class="hero-banner">
+            <div class="hero-text">
+                <h1>O Espetacular Homem-Aranha</h1>
+                <p>Descubra as origens, os dilemas e a grandiosidade do herói mais humano dos quadrinhos.</p>
+            </div>
+        </section>
 
-            <div class="post-meta">
-                <a href="https://www.marvel.com/characters/spider-man-peter-parker" target="_blank" rel="noopener noreferrer">Referência Oficial: Marvel</a>
-                <button id="like-btn" class="btn">Curtir (<span id="like-count">0</span>)</button>
+        <article class="post-card" id="story">
+            <div class="post-header">
+                <div class="author-info">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar do Autor" class="author-avatar">
+                    <div>
+                        <span class="author-name">Clara Vance</span>
+                        <span class="post-date">Atualizado em 2026</span>
+                    </div>
+                </div>
+                <span class="badge">Especial HQ</span>
+            </div>
+
+            <div class="post-body">
+                <h2>A Trajetória de Peter Parker e o Peso da Máscara</h2>
+                <p>Criado por Stan Lee e Steve Ditko, o Homem-Aranha apareceu pela primeira vez em <em>Amazing Fantasy #15</em> em agosto de 1962. Diferente de outros heróis da época — que frequentemente já eram adultos bilionários ou deuses alienígenas —, Peter Parker era um adolescente comum do Queens, lidando com o bullying escolar, contas atrasadas da Tia May e a rejeição social.</p>
+                
+                <p>O grande diferencial do teioso sempre esteve em sua vulnerabilidade. Cada vitória contra vilões clássicos como Duende Verde ou Doutor Octopus vinha acompanhada de um sacrifício pessoal profundo, humanizando a figura heroica como nunca antes visto na Indústria de Quadrinhos.</p>
+
+                <blockquote>
+                    "Com grandes poderes vêm grandes responsabilidades." — Esta frase imortalizou não apenas a tragédia de Tio Ben, mas estabeleceu o código moral definitivo para qualquer vigilante mascarado.
+                </blockquote>
+
+                <p>Ao longo das décadas, o universo do herói expandiu-se exponencialmente, introduzindo conceitos multiversais revolucionários e variantes icônicas como Miles Morales e Gwen Aranha, provando que a essência do herói reside na coragem de levantar após cada queda.</p>
+            </div>
+
+            <div class="post-footer">
+                <div class="reference-link">
+                    <i class="fa-solid fa-link"></i>
+                    <a href="https://www.marvel.com/characters/spider-man-peter-parker" target="_blank" rel="noopener noreferrer">Fonte Oficial: Marvel Database</a>
+                </div>
+                
+                <button id="like-btn" class="like-button">
+                    <i class="fa-regular fa-heart" id="heart-icon"></i>
+                    <span>Curtir</span> 
+                    <span class="counter" id="like-count">142</span>
+                </button>
             </div>
         </article>
     </main>
 
+    <footer class="footer">
+        <p>&copy; 2026 ArachneBlog. Desenvolvido para fãs do Aranha.</p>
+    </footer>
+
     <script>
         const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
         const likeBtn = document.getElementById('like-btn');
+        const heartIcon = document.getElementById('heart-icon');
         const likeCount = document.getElementById('like-count');
-        
-        let likes = 0;
+
+        let likes = 142;
         let isLiked = false;
 
+        // Alternar Tema Claro/Escuro
         themeToggle.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
+            
             if (document.body.classList.contains('dark-mode')) {
-                themeToggle.textContent = 'Modo Claro';
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
             } else {
-                themeToggle.textContent = 'Modo Escuro';
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
             }
         });
 
+        // Botão de Curtir com suporte a desmarcar
         likeBtn.addEventListener('click', () => {
             isLiked = !isLiked;
             if (isLiked) {
                 likes++;
                 likeBtn.classList.add('liked');
+                heartIcon.classList.replace('fa-regular', 'fa-solid');
             } else {
                 likes--;
                 likeBtn.classList.remove('liked');
+                heartIcon.classList.replace('fa-solid', 'fa-regular');
             }
             likeCount.textContent = likes;
         });
