@@ -1,210 +1,60 @@
-=<!DOCTYPE html>
-
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heróis em Ação | Homem-Aranha</title>
+    <title>Blog do Homem-Aranha</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-```
-<header>
-    <nav class="navbar">
-        <h1>🕷️ Heróis em Ação</h1>
+    <header>
+        <h1>Universo Aranha</h1>
+        <button id="theme-toggle" class="btn">Modo Escuro</button>
+    </header>
 
-        <button id="themeButton" onclick="toggleTheme()">
-            🌙 Modo Escuro
-        </button>
-    </nav>
-</header>
+    <main>
+        <article class="post">
+            <h2>A Trajetória de Peter Parker</h2>
+            <p>Criado por Stan Lee e Steve Ditko, o Homem-Aranha apareceu pela primeira vez em <em>Amazing Fantasy #15</em> em 1962. A genialidade do personagem reside em sua humanidade: antes de ser um herói mascarado com superpoderes, Peter Parker é um jovem comum lidando com contas a pagar, problemas amorosos e a culpa pela morte do Tio Ben.</p>
+            
+            <p>A famosa frase <strong>"Com grandes poderes vêm grandes responsabilidades"</strong> moldou não apenas a jornada de Peter, mas tornou-se um dos maiores lemas da Cultura Pop mundial.</p>
 
-<main>
-
-    <section class="hero">
-        <div class="hero-content">
-            <span class="tag">HERÓI EM DESTAQUE</span>
-
-            <h2>Homem-Aranha</h2>
-
-            <p>
-                Entre prédios, aventuras e grandes desafios, o Homem-Aranha
-                se tornou um dos heróis mais conhecidos dos quadrinhos.
-                Por trás da máscara existe Peter Parker, um jovem que
-                descobriu que grandes poderes também trazem grandes
-                responsabilidades.
-            </p>
-
-            <button class="like-button" id="likeButton" onclick="toggleLike()">
-                ♡ Curtir
-            </button>
-        </div>
-    </section>
-
-
-    <section class="content">
-
-        <article class="card">
-            <h2>🕷️ Quem é o Homem-Aranha?</h2>
-
-            <p>
-                O Homem-Aranha é um personagem da Marvel criado por
-                Stan Lee e Steve Ditko. Sua primeira aparição aconteceu
-                em 1962, na revista Amazing Fantasy #15.
-            </p>
-
-            <p>
-                Peter Parker é um jovem que ganha habilidades especiais
-                depois de ser picado por uma aranha radioativa. A partir
-                disso, ele passa a usar seus poderes para proteger as
-                pessoas e combater o crime.
-            </p>
-        </article>
-
-
-        <article class="card">
-            <h2>⚡ Poderes e habilidades</h2>
-
-            <p>
-                O Homem-Aranha possui diversas habilidades que fazem dele
-                um herói único. Entre elas estão:
-            </p>
-
-            <ul>
-                <li>Superforça</li>
-                <li>Agilidade e reflexos rápidos</li>
-                <li>Sentido-Aranha</li>
-                <li>Capacidade de escalar paredes</li>
-                <li>Habilidade de criar e utilizar teias</li>
-                <li>Grande inteligência científica</li>
-            </ul>
-        </article>
-
-
-        <article class="card">
-            <h2>🧠 A importância de Peter Parker</h2>
-
-            <p>
-                Uma das características mais marcantes do Homem-Aranha
-                é que ele não é apresentado como um herói perfeito.
-                Peter enfrenta problemas comuns, como estudos,
-                responsabilidades, amizades e dificuldades pessoais.
-            </p>
-
-            <p>
-                Isso faz com que muitas pessoas se identifiquem com o
-                personagem. Mesmo enfrentando dificuldades, Peter tenta
-                fazer o que considera certo e ajudar quem precisa.
-            </p>
-        </article>
-
-
-        <article class="card">
-            <h2>🦸 Outros heróis</h2>
-
-            <div class="heroes">
-
-                <div class="hero-mini">
-                    <span>🦇</span>
-                    <h3>Batman</h3>
-                    <p>
-                        Um herói conhecido por sua inteligência,
-                        estratégia e determinação.
-                    </p>
-                </div>
-
-                <div class="hero-mini">
-                    <span>🛡️</span>
-                    <h3>Capitão América</h3>
-                    <p>
-                        Um símbolo de coragem, liderança e justiça.
-                    </p>
-                </div>
-
-                <div class="hero-mini">
-                    <span>⚡</span>
-                    <h3>Thor</h3>
-                    <p>
-                        Um poderoso herói da Marvel ligado à mitologia
-                        nórdica.
-                    </p>
-                </div>
-
+            <div class="post-meta">
+                <a href="https://www.marvel.com/characters/spider-man-peter-parker" target="_blank" rel="noopener noreferrer">Referência Oficial: Marvel</a>
+                <button id="like-btn" class="btn">Curtir (<span id="like-count">0</span>)</button>
             </div>
         </article>
+    </main>
 
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const likeBtn = document.getElementById('like-btn');
+        const likeCount = document.getElementById('like-count');
+        
+        let likes = 0;
+        let isLiked = false;
 
-        <article class="card references">
-            <h2>🔗 Referências</h2>
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.textContent = 'Modo Claro';
+            } else {
+                themeToggle.textContent = 'Modo Escuro';
+            }
+        });
 
-            <p>
-                Para saber mais sobre o Homem-Aranha e outros personagens:
-            </p>
-
-            <a href="https://www.marvel.com/characters/spider-man-peter-parker"
-               target="_blank">
-                Marvel – Homem-Aranha
-            </a>
-
-            <a href="https://www.marvel.com/"
-               target="_blank">
-                Site oficial da Marvel
-            </a>
-        </article>
-
-    </section>
-
-</main>
-
-
-<footer>
-    <p>🕷️ Heróis em Ação © 2026</p>
-    <p>Blog desenvolvido para estudo de HTML e CSS.</p>
-</footer>
-
-
-<script>
-
-    function toggleLike() {
-
-        const button = document.getElementById("likeButton");
-
-        if (button.classList.contains("liked")) {
-
-            button.classList.remove("liked");
-            button.innerHTML = "♡ Curtir";
-
-        } else {
-
-            button.classList.add("liked");
-            button.innerHTML = "♥ Curtido";
-
-        }
-    }
-
-
-    function toggleTheme() {
-
-        const body = document.body;
-        const button = document.getElementById("themeButton");
-
-        body.classList.toggle("dark-mode");
-
-        if (body.classList.contains("dark-mode")) {
-
-            button.innerHTML = "☀️ Modo Claro";
-
-        } else {
-
-            button.innerHTML = "🌙 Modo Escuro";
-
-        }
-    }
-
-</script>
-```
-
+        likeBtn.addEventListener('click', () => {
+            isLiked = !isLiked;
+            if (isLiked) {
+                likes++;
+                likeBtn.classList.add('liked');
+            } else {
+                likes--;
+                likeBtn.classList.remove('liked');
+            }
+            likeCount.textContent = likes;
+        });
+    </script>
 </body>
 </html>
