@@ -19,7 +19,7 @@
             <nav class="nav-links">
                 <a href="#home">Início</a>
                 <a href="#story">História</a>
-                <a href="#gallery">Galeria</a>
+                <a href="#powers">Poderes & Habilidades</a>
             </nav>
             <button id="theme-toggle" class="theme-btn" aria-label="Alternar modo escuro">
                 <i class="fa-solid fa-moon"></i>
@@ -31,52 +31,75 @@
         <section id="home" class="hero-banner">
             <div class="hero-text">
                 <h1>O Espetacular Homem-Aranha</h1>
-                <p>Descubra as origens, os dilemas e a grandiosidade do herói mais humano dos quadrinhos.</p>
+                <p>Mergulhe no universo do herói mais icônico da Marvel através de caixas temáticas e interativas.</p>
             </div>
         </section>
 
-        <article class="post-card" id="story">
+        <!-- CAIXA 1: Perfil do Autor / Introdução -->
+        <div class="content-box box-author">
             <div class="post-header">
                 <div class="author-info">
                     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar do Autor" class="author-avatar">
                     <div>
                         <span class="author-name">Clara Vance</span>
-                        <span class="post-date">Atualizado em 2026</span>
+                        <span class="post-date">Postado em Edição Especial</span>
                     </div>
                 </div>
-                <span class="badge">Especial HQ</span>
+                <span class="badge">Origem</span>
             </div>
+            <h2>A Lenda do Queens</h2>
+            <p>Criado por Stan Lee e Steve Ditko em 1962 (<em>Amazing Fantasy #15</em>), Peter Parker redefiniu o conceito de super-herói ao introduzir dilemas humanos reais, contas a pagar e a eterna culpa do Tio Ben.</p>
+        </div>
 
-            <div class="post-body">
-                <h2>A Trajetória de Peter Parker e o Peso da Máscara</h2>
-                <p>Criado por Stan Lee e Steve Ditko, o Homem-Aranha apareceu pela primeira vez em <em>Amazing Fantasy #15</em> em agosto de 1962. Diferente de outros heróis da época — que frequentemente já eram adultos bilionários ou deuses alienígenas —, Peter Parker era um adolescente comum do Queens, lidando com o bullying escolar, contas atrasadas da Tia May e a rejeição social.</p>
-                
-                <p>O grande diferencial do teioso sempre esteve em sua vulnerabilidade. Cada vitória contra vilões clássicos como Duende Verde ou Doutor Octopus vinha acompanhada de um sacrifício pessoal profundo, humanizando a figura heroica como nunca antes visto na Indústria de Quadrinhos.</p>
+        <!-- CAIXA 2: O Peso da Responsabilidade (Citação) -->
+        <div class="content-box box-quote">
+            <div class="box-tag"><i class="fa-solid fa-quote-left"></i> Filosofia Aranha</div>
+            <blockquote>
+                "Com grandes poderes vêm grandes responsabilidades."
+            </blockquote>
+            <p>Mais do que uma frase de efeito, este é o pilar moral que guia cada salto entre os arranha-céus de Nova York e cada batalha contra o Duende Verde.</p>
+        </div>
 
-                <blockquote>
-                    "Com grandes poderes vêm grandes responsabilidades." — Esta frase imortalizou não apenas a tragédia de Tio Ben, mas estabeleceu o código moral definitivo para qualquer vigilante mascarado.
-                </blockquote>
-
-                <p>Ao longo das décadas, o universo do herói expandiu-se exponencialmente, introduzindo conceitos multiversais revolucionários e variantes icônicas como Miles Morales e Gwen Aranha, provando que a essência do herói reside na coragem de levantar após cada queda.</p>
-            </div>
-
-            <div class="post-footer">
-                <div class="reference-link">
-                    <i class="fa-solid fa-link"></i>
-                    <a href="https://www.marvel.com/characters/spider-man-peter-parker" target="_blank" rel="noopener noreferrer">Fonte Oficial: Marvel Database</a>
+        <!-- CAIXA 3: Poderes e Habilidades (Dividido em colunas/cards menores) -->
+        <div class="content-box box-powers" id="powers">
+            <div class="box-tag"><i class="fa-solid fa-bolt"></i> Arsenal de Combate</div>
+            <h2>Habilidades Notáveis</h2>
+            <div class="powers-grid">
+                <div class="power-card">
+                    <i class="fa-solid fa-hand-fist"></i>
+                    <h3>Força Proporcional</h3>
+                    <p>Capacidade de levantar toneladas e desferir golpes avassaladores.</p>
                 </div>
-                
-                <button id="like-btn" class="like-button">
-                    <i class="fa-regular fa-heart" id="heart-icon"></i>
-                    <span>Curtir</span> 
-                    <span class="counter" id="like-count">142</span>
-                </button>
+                <div class="power-card">
+                    <i class="fa-solid fa-eye"></i>
+                    <h3>Sentido Aranha</h3>
+                    <p>Alerta telepático antecipado contra qualquer perigo iminente.</p>
+                </div>
+                <div class="power-card">
+                    <i class="fa-solid fa-shield-cat"></i>
+                    <h3>Agilidade Sobre-humana</h3>
+                    <p>Reflexos e flexibilidade incomparáveis em combates acrobáticos.</p>
+                </div>
             </div>
-        </article>
+        </div>
+
+        <!-- CAIXA 4: Rodapé do Artigo com Link e Curtida -->
+        <div class="content-box box-footer-action">
+            <div class="reference-link">
+                <i class="fa-solid fa-link"></i>
+                <a href="https://www.marvel.com/characters/spider-man-peter-parker" target="_blank" rel="noopener noreferrer">Fonte Oficial: Marvel Database</a>
+            </div>
+            
+            <button id="like-btn" class="like-button">
+                <i class="fa-regular fa-heart" id="heart-icon"></i>
+                <span>Curtir</span> 
+                <span class="counter" id="like-count">142</span>
+            </button>
+        </div>
     </main>
 
     <footer class="footer">
-        <p>&copy; 2026 ArachneBlog. Desenvolvido para fãs do Aranha.</p>
+        <p>&copy; 2026 ArachneBlog. Cores inspiradas no uniforme clássico.</p>
     </footer>
 
     <script>
